@@ -1,5 +1,6 @@
 "use client";
 import type { UseChatHelpers } from "@ai-sdk/react";
+import Image from "next/image";
 import { useState } from "react";
 import type { Vote } from "@/lib/db/schema";
 import type { ChatMessage } from "@/lib/types";
@@ -86,7 +87,7 @@ const PurePreviewMessage = ({
               message.role === "user" && mode !== "edit",
           })}
         >
-          {attachmentsFromMessage.length > 0 && (
+          {message.role === "user" && attachmentsFromMessage.length > 0 && (
             <div
               className="flex flex-row justify-end gap-2"
               data-testid={"message-attachments"}
@@ -340,6 +341,25 @@ const PurePreviewMessage = ({
                   </ToolContent>
                 </Tool>
               );
+            }
+
+            if (type === "file") {
+              if (part.mediaType?.startsWith("image")) {
+                return (
+                  <Image
+                    key={key}
+                    alt={part.filename ?? "Generated image"}
+                    className="h-auto max-w-full overflow-hidden rounded-md"
+                    height={0}
+                    sizes="100vw"
+                    src={part.url}
+                    style={{ width: "100%", height: "auto" }}
+                    unoptimized
+                    width={0}
+                  />
+                );
+              }
+              return null;
             }
 
             return null;
