@@ -13,7 +13,10 @@ const runMigrate = async () => {
     process.exit(0);
   }
 
-  const connection = postgres(process.env.POSTGRES_URL, { max: 1 });
+  const connection = postgres(process.env.POSTGRES_URL, {
+    max: 1,
+    ssl: process.env.DB_SSL === "require" ? "require" : undefined,
+  });
   const db = drizzle(connection);
 
   console.log("⏳ Running migrations...");
